@@ -32,3 +32,18 @@ else if(playerInput == "3"){
 }
 
 printMessage('Twój ruch to: ' + playerMove);
+
+if (computerMove == 'kamień' && playerMove == 'papier') {
+  printMessage('Ty wygrywasz!');
+} else if (computerMove == 'papier' && playerMove == 'nożyce') {
+  printMessage('Ty wygrywasz!');
+} else if (computerMove == 'nożyce' && playerMove == 'kamień') {
+  printMessage('Ty wygrywasz!');
+} else if (computerMove == playerMove) {
+  printMessage('Remis!');
+} else if (playerMove == 'nieznany ruch') {
+  printMessage('Nie znam Twojego ruchu. Wybierz 1, 2 albo 3.');
+} else {
+  printMessage('Komputer wygrywa!');
+}
+
