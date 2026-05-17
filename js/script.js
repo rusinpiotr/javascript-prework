@@ -1,50 +1,16 @@
 function getMoveName(argMoveId) {
-  function displayResult(argComputerMove, argPlayerMove) {
-    let randomNumber = Math.floor(Math.random() * 3 + 1);
-    let computerMove = getMoveName(randomNumber);
-    let playerInput = prompt(
-      "Wybierz swój ruch! 1: kamień, 2: papier, 3: nożyce.",
-    );
-    let playerMove = getMoveName(playerInput);
-
-    displayResult(computerMove, playerMove);
-
-    console.log("Wylosowana liczba to: " + randomNumber);
-
-    /*if(randomNumber == 1){
-  computerMove = 'kamień';
-}
-else if(randomNumber == 2){
-  computerMove = 'papier';
-}
-else if(randomNumber == 3){
-    computerMove = 'nożyce';
-}*/
-    if (argMoveId == 1) {
-      return "kamień";
-    } else if (argMoveId == 2) {
-      return "papier";
-    } else if (argMoveId == 3) {
-      return "nożyce";
-    }
-    printMessage("Nie znam ruchu o id " + argMoveId + ".");
-    return "nieznany ruch";
+  if (argMoveId == 1) {
+    return "kamień";
+  } else if (argMoveId == 2) {
+    return "papier";
+  } else if (argMoveId == 3) {
+    return "nożyce";
   }
-
-  /*printMessage('Mój ruch to: ' + computerMove);*/
-
-  console.log("Gracz wpisał: " + playerInput);
-
-  /*if(playerInput == '1'){
-  playerMove = 'kamień';
+  printMessage("Nie znam ruchu o id " + argMoveId + ".");
+  return "nieznany ruch";
 }
-else if(playerInput == "2"){
-  playerMove = 'papier';
-}
-else if(playerInput == "3"){
-    playerMove = 'nożyce';
-}*/
 
+function displayResult(argComputerMove, argPlayerMove) {
   console.log("moves:", argComputerMove, argPlayerMove);
   printMessage("Mój ruch to: " + argComputerMove);
   printMessage("Twój ruch to: " + argPlayerMove);
@@ -63,3 +29,28 @@ else if(playerInput == "3"){
     printMessage("Komputer wygrywa!");
   }
 }
+
+function playGame(playerInput) {
+  clearMessages();
+  let randomNumber = Math.floor(Math.random() * 3 + 1);
+  let computerMove = getMoveName(randomNumber);
+
+  console.log("Wylosowana liczba to: " + randomNumber);
+  console.log("Gracz wpisał: " + playerInput);
+
+  let playerMove = getMoveName(playerInput);
+
+  displayResult(computerMove, playerMove);
+}
+
+// playGame(3);
+
+document.getElementById("play-rock").addEventListener("click", function () {
+  playGame(1);
+});
+document.getElementById("play-paper").addEventListener("click", function () {
+  playGame(2);
+});
+document.getElementById("play-scissors").addEventListener("click", function () {
+  playGame(3);
+});
