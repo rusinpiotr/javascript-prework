@@ -1,4 +1,4 @@
-function getMoveName(argMoveId) {
+{const getMoveName = function(argMoveId) {
   if (argMoveId == 1) {
     return "kamień";
   } else if (argMoveId == 2) {
@@ -10,7 +10,7 @@ function getMoveName(argMoveId) {
   return "nieznany ruch";
 }
 
-function displayResult(argComputerMove, argPlayerMove) {
+const displayResult = function(argComputerMove, argPlayerMove) {
   console.log("moves:", argComputerMove, argPlayerMove);
   printMessage("Mój ruch to: " + argComputerMove);
   printMessage("Twój ruch to: " + argPlayerMove);
@@ -30,15 +30,15 @@ function displayResult(argComputerMove, argPlayerMove) {
   }
 }
 
-function playGame(playerInput) {
+const playGame = function(playerInput) {
   clearMessages();
-  let randomNumber = Math.floor(Math.random() * 3 + 1);
-  let computerMove = getMoveName(randomNumber);
+  const randomNumber = Math.floor(Math.random() * 3 + 1);
+  const computerMove = getMoveName(randomNumber);
 
   console.log("Wylosowana liczba to: " + randomNumber);
   console.log("Gracz wpisał: " + playerInput);
 
-  let playerMove = getMoveName(playerInput);
+  const playerMove = getMoveName(playerInput);
 
   displayResult(computerMove, playerMove);
 }
@@ -54,3 +54,4 @@ document.getElementById("play-paper").addEventListener("click", function () {
 document.getElementById("play-scissors").addEventListener("click", function () {
   playGame(3);
 });
+}
